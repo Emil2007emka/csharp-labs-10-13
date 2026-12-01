@@ -1,0 +1,28 @@
+[
+  {
+    "Name": "ЛР11 — TCP котировки",
+    "Projects": [
+      {
+        "Path": "StockServer\\StockServer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "StockClient\\StockClient.csproj",
+        "Action": "Start"
+      }
+    ]
+  },
+  {
+    "Name": "ЛР11 — REST Northwind",
+    "Projects": [
+      {
+        "Path": "NorthwindApi\\NorthwindApi.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "NorthwindClient\\NorthwindClient.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

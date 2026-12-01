@@ -1,0 +1,85 @@
+@page
+@model ResultsModel
+@{
+    ViewData["Title"] = "Результаты";
+}
+<h1>Результаты ЕГЭ</h1>
+@if (Model.Notice != null)
+{
+    <p class="notice" role="status">@Model.Notice</p>
+}
+<div class="content-grid">
+    <section class="panel">
+        <h2>Журнал результатов</h2>
+        @if (Model.Rows.Count == 0)
+        {
+            <p class="empty">Результаты ещё не добавлены.</p>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th scope="col">Участник</th><th scope="col">Предмет</th><th scope="col">Дата</th><th scope="col">Балл</th><th scope="col">Действия</th></tr></thead>
+                    <tbody>
+                    @foreach (var item in Model.Rows)
+                    {
+                        <tr>
+                            <td>@(item.Student?.FullName)</td>
+                            <td>@(item.Subject?.Name)</td>
+                            <td>@item.ExamDate.ToString("dd.MM.yyyy")</td>
+                            <td>@item.Score</td>
+                            <td><div class="actions">
+                                <a asp-page="/Results" asp-route-id="@item.Id">Изменить</a>
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id">
+                                    <button type="submit" class="danger">Удалить</button>
+                                </form>
+                            </div></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+    <section class="panel editor">
+        <h2>@(Model.Input.Id == 0 ? "Добавить результат" : "Изменить результат")</h2>
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        @if (Model.Students.Count == 0 || Model.Subjects.Count == 0)
+        {
+            <p class="empty">Для записи результата добавь <a asp-page="/Students">участника</a> и <a asp-page="/Subjects">предмет</a>.</p>
+        }
+        else
+        {
+            <form method="post" asp-page-handler="Save" class="form-fields">
+                <input type="hidden" asp-for="Input.Id" />
+                <div class="field">
+                    <label asp-for="Input.StudentId"></label>
+                    <select asp-for="Input.StudentId" asp-items="Model.Students"><option value="">Выберите участника</option></select>
+                    <span asp-validation-for="Input.StudentId"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Input.SubjectId"></label>
+                    <select asp-for="Input.SubjectId" asp-items="Model.Subjects"><option value="">Выберите предмет</option></select>
+                    <span asp-validation-for="Input.SubjectId"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Input.ExamDate"></label>
+                    <input asp-for="Input.ExamDate" type="date" />
+                    <span asp-validation-for="Input.ExamDate"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Input.Score"></label>
+                    <input asp-for="Input.Score" min="0" max="100" />
+                    <span asp-validation-for="Input.Score"></span>
+                </div>
+                <div class="actions">
+                    <button class="primary" type="submit">Сохранить</button>
+                    @if (Model.Input.Id != 0)
+                    {
+                        <a asp-page="/Results">Отмена</a>
+                    }
+                </div>
+            </form>
+        }
+    </section>
+</div>

@@ -1,0 +1,17 @@
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.apk
+*.aab
+*.nupkg
+*.db
+*.db-shm
+*.db-wal
+**/Data/keys/
+**/database/northwind.sql
+.env
+.env.*
+

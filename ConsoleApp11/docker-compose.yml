@@ -1,0 +1,21 @@
+name: consoleapp11
+services:
+  northwind:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: northwind
+      POSTGRES_USER: northwind
+      POSTGRES_PASSWORD: lab11_local
+    ports:
+      - "127.0.0.1:54331:5432"
+    volumes:
+      - northwind-data:/var/lib/postgresql/data
+      - ./database/northwind.sql:/docker-entrypoint-initdb.d/01-northwind.sql:ro
+      - ./database/shippers-identity.sql:/docker-entrypoint-initdb.d/02-shippers-identity.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U northwind -d northwind"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  northwind-data:
