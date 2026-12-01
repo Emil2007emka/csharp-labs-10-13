@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ExamData;
 
+// Атрибуты моделей задают правила проверки для обеих лабораторных.
 public class Student
 {
     public int Id { get; set; }
@@ -45,6 +46,7 @@ public class ExamResult
     [Display(Name = "Балл")]
     public int Score { get; set; }
 
+    // EF Core заполняет эти свойства при загрузке связанных данных.
     public Student? Student { get; set; }
     public Subject? Subject { get; set; }
 }

@@ -36,6 +36,7 @@ internal class Program
 
     static async Task<string> RequestPriceAsync(string symbol)
     {
+        // Ограничиваем общее время подключения и обмена с сервером.
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         using var client = new TcpClient();
         await client.ConnectAsync("127.0.0.1", 5111, timeout.Token);
@@ -44,6 +45,7 @@ internal class Program
         var encoding = new UTF8Encoding(false);
         using var writer = new StreamWriter(stream, encoding, leaveOpen: true) { AutoFlush = true };
         using var reader = new StreamReader(stream, encoding, leaveOpen: true);
+        // В одном соединении отправляем строку с тикером и читаем одну строку ответа.
         await writer.WriteLineAsync(symbol.AsMemory(), timeout.Token);
         return await reader.ReadLineAsync(timeout.Token) ?? "Сервер закрыл соединение.";
     }

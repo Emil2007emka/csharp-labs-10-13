@@ -15,6 +15,7 @@ public class App : Application
 
     public App()
     {
+        // SQLite хранится в папке данных приложения на устройстве.
         string fileName = Path.Combine(FileSystem.AppDataDirectory, "exams.db");
         store = new ExamStore(fileName);
         databaseReady = store.InitializeAsync();
@@ -29,6 +30,7 @@ public class App : Application
             SelectedTabColor = Colors.White,
             UnselectedTabColor = Color.FromArgb("#BCD6D8")
         };
+        // Все вкладки используют одно хранилище и ждут его инициализации.
         pages.Children.Add(new ResultsPage(store, databaseReady));
         pages.Children.Add(new StudentsPage(store, databaseReady));
         pages.Children.Add(new SubjectsPage(store, databaseReady));

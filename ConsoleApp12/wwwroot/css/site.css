@@ -41,6 +41,7 @@ a { color: #0b6167; }
 .notice { border-left: 4px solid #1e7679; padding: 10px 14px; margin: 0 0 20px; background: #e8f4f1; }
 .error { border-left: 4px solid #9c2727; padding: 10px 14px; background: #faeaea; }
 .empty { color: #425d62; margin: 0; }
+/* На узком экране форма располагается над списком. */
 @media (max-width: 820px) {
     .content-grid { grid-template-columns: 1fr; }
     .editor { grid-row: 1; }

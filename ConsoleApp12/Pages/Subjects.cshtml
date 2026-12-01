@@ -42,6 +42,7 @@
         <h2>@(Model.Input.Id == 0 ? "Добавить предмет" : "Изменить предмет")</h2>
         <div asp-validation-summary="ModelOnly" role="alert"></div>
         <form method="post" asp-page-handler="Save" class="form-fields">
+            @* Номер 0 означает добавление предмета. Остальные номера используются при редактировании. *@
             <input type="hidden" asp-for="Input.Id" />
             <div class="field">
                 <label asp-for="Input.Name"></label>

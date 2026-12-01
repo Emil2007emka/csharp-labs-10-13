@@ -44,6 +44,7 @@
     <section class="panel editor">
         <h2>@(Model.Input.Id == 0 ? "Добавить результат" : "Изменить результат")</h2>
         <div asp-validation-summary="ModelOnly" role="alert"></div>
+        @* Результат можно добавить после создания участника и предмета. *@
         @if (Model.Students.Count == 0 || Model.Subjects.Count == 0)
         {
             <p class="empty">Для записи результата добавь <a asp-page="/Students">участника</a> и <a asp-page="/Subjects">предмет</a>.</p>
@@ -51,6 +52,7 @@
         else
         {
             <form method="post" asp-page-handler="Save" class="form-fields">
+                @* Скрытое поле передаёт номер редактируемой записи. *@
                 <input type="hidden" asp-for="Input.Id" />
                 <div class="field">
                     <label asp-for="Input.StudentId"></label>

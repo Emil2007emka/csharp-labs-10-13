@@ -17,6 +17,7 @@ public class StudentsModel : PageModel
         this.store = store;
     }
 
+    // Razor Pages заполняет Input значениями из отправленной формы.
     [BindProperty]
     public Student Input { get; set; } = new();
     public List<Student> Rows { get; private set; } = new();
@@ -46,6 +47,7 @@ public class StudentsModel : PageModel
             {
                 await store.SaveStudentAsync(Input);
                 Notice = "Запись сохранена.";
+                // После POST открываем страницу через GET, чтобы обновление не повторяло запись.
                 return RedirectToPage();
             }
             catch (ValidationException error)
@@ -68,6 +70,7 @@ public class StudentsModel : PageModel
         }
         catch (ValidationException error)
         {
+            // Показываем причину отказа, например наличие результатов у участника.
             ModelState.Clear();
             ModelState.AddModelError("", error.Message);
             Rows = await store.GetStudentsAsync();

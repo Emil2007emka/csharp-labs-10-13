@@ -24,6 +24,7 @@ public class ResultsModel : PageModel
     public List<SelectListItem> Students { get; private set; } = new();
     public List<SelectListItem> Subjects { get; private set; } = new();
 
+    // Сообщение о сохранении или удалении читается после перенаправления.
     [TempData]
     public string? Notice { get; set; }
 
@@ -33,6 +34,7 @@ public class ResultsModel : PageModel
         if (!id.HasValue)
             return Page();
 
+        // Если в адресе есть номер, загружаем запись в форму редактирования.
         ExamResult? row = Rows.FirstOrDefault(item => item.Id == id.Value);
         if (row == null)
             return NotFound();
@@ -57,6 +59,7 @@ public class ResultsModel : PageModel
             }
         }
 
+        // При ошибке возвращаем форму с введёнными данными и заново загружаем списки.
         await LoadAsync();
         return Page();
     }
@@ -81,6 +84,7 @@ public class ResultsModel : PageModel
     private async Task LoadAsync()
     {
         Rows = await store.GetResultsAsync();
+        // В раскрывающихся списках показываем имена, а в форму передаём номера.
         Students = (await store.GetStudentsAsync())
             .Select(student => new SelectListItem(student.FullName, student.Id.ToString()))
             .ToList();

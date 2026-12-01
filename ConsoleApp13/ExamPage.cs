@@ -9,6 +9,7 @@ using Microsoft.Maui.Graphics;
 
 namespace ConsoleApp13;
 
+// Общая страница для формы, списка записей и сообщений об ошибках.
 public abstract class ExamPage : ContentPage
 {
     private readonly Task databaseReady;
@@ -51,6 +52,7 @@ public abstract class ExamPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        // Обновляем список каждый раз при открытии вкладки.
         await RunAsync(LoadAsync);
     }
 
@@ -58,6 +60,7 @@ public abstract class ExamPage : ContentPage
 
     protected async Task RunAsync(Func<Task> work)
     {
+        // Пока выполняется одна операция, блокируем повторное нажатие.
         if (busy)
             return;
 
@@ -66,6 +69,7 @@ public abstract class ExamPage : ContentPage
         status.IsVisible = false;
         try
         {
+            // Сначала ждём создания базы, затем выполняем действие.
             await databaseReady;
             await work();
         }
@@ -119,10 +123,12 @@ public abstract class ExamPage : ContentPage
         actions.Children.Add(MakeButton("Изменить", async () =>
         {
             edit();
+            // При редактировании прокручиваем страницу к форме.
             await scroll.ScrollToAsync(0, 0, true);
         }));
         actions.Children.Add(MakeButton("Удалить", async () =>
         {
+            // Удаляем запись только после подтверждения.
             if (await DisplayAlert("Удалить запись?", text, "Удалить", "Отмена"))
                 await delete();
         }));

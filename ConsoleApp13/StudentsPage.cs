@@ -31,6 +31,7 @@ public class StudentsPage : ExamPage
         {
             AddRow($"{student.FullName}\n{student.School}", () =>
             {
+                // Переносим данные выбранного участника в форму редактирования.
                 selectedId = student.Id;
                 fullName.Text = student.FullName;
                 school.Text = student.School;
@@ -60,6 +61,7 @@ public class StudentsPage : ExamPage
 
     private void Clear()
     {
+        // После сброса форма снова готова к добавлению участника.
         selectedId = 0;
         fullName.Text = "";
         school.Text = "";

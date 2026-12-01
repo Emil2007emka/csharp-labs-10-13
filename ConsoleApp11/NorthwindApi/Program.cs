@@ -14,6 +14,7 @@ internal class Program
         string connection = builder.Configuration.GetConnectionString("Northwind")
             ?? throw new InvalidOperationException("Не указана строка подключения к Northwind.");
 
+        // Регистрируем контекст PostgreSQL для контроллеров API.
         builder.Services.AddDbContext<NorthwindContext>(options => options.UseNpgsql(connection));
         builder.Services.AddControllers();
 

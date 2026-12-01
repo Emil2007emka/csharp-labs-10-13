@@ -18,6 +18,7 @@ internal class StocksContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
+        // Открываем файл котировок из ЛР №10 в режиме чтения.
         var connection = new SqliteConnectionStringBuilder
         {
             DataSource = fileName,

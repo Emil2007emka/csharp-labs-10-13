@@ -28,6 +28,7 @@
                             <td>@item.School</td>
                             <td><div class="actions">
                                 <a asp-page="/Students" asp-route-id="@item.Id">Изменить</a>
+                                @* Удаление отправляется отдельным POST-запросом. *@
                                 <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id">
                                     <button type="submit" class="danger">Удалить</button>
                                 </form>

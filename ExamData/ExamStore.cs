@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ExamData;
 
+// Общие операции с базой для Razor Pages и приложения MAUI.
 public class ExamStore
 {
     private readonly string fileName;
@@ -37,6 +38,7 @@ public class ExamStore
     public async Task<List<ExamResult>> GetResultsAsync()
     {
         await using var db = new ExamContext(fileName);
+        // Сразу загружаем участника и предмет для показа журнала.
         return await db.Results.AsNoTracking()
             .Include(result => result.Student)
             .Include(result => result.Subject)
@@ -75,6 +77,7 @@ public class ExamStore
         Validator.ValidateObject(input, new ValidationContext(input), true);
         await using var db = new ExamContext(fileName);
 
+        // Проверяем, что выбранные участник и предмет есть в базе.
         if (!await db.Students.AnyAsync(student => student.Id == input.StudentId) ||
             !await db.Subjects.AnyAsync(subject => subject.Id == input.SubjectId))
         {
@@ -96,6 +99,7 @@ public class ExamStore
 
     private static async Task<T> GetForSaveAsync<T>(ExamContext db, int id) where T : class, new()
     {
+        // При ненулевом номере ищем существующую запись. Иначе создаём новую.
         if (id != 0)
             return await db.Set<T>().FindAsync(id) ?? throw new ValidationException("Запись не найдена.");
 
@@ -110,6 +114,7 @@ public class ExamStore
         {
             await db.SaveChangesAsync();
         }
+        // Код 2067 означает нарушение ограничения уникальности.
         catch (DbUpdateException error) when (error.InnerException is SqliteException sqlite &&
             sqlite.SqliteExtendedErrorCode == 2067)
         {
@@ -134,6 +139,7 @@ public class ExamStore
         {
             await db.SaveChangesAsync();
         }
+        // Сообщаем, что у удаляемой записи есть связанные результаты.
         catch (DbUpdateException error) when (error.InnerException is SqliteException sqlite &&
             (sqlite.SqliteExtendedErrorCode == 787 || sqlite.SqliteExtendedErrorCode == 1811))
         {

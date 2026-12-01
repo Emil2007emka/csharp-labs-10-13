@@ -27,6 +27,7 @@ public class SubjectsModel : PageModel
     public async Task<IActionResult> OnGetAsync(int? id)
     {
         Rows = await store.GetSubjectsAsync();
+        // Без номера открывается форма добавления предмета.
         if (!id.HasValue)
             return Page();
 
@@ -48,6 +49,7 @@ public class SubjectsModel : PageModel
                 Notice = "Запись сохранена.";
                 return RedirectToPage();
             }
+            // В форме появится сообщение, если предмет с таким названием уже есть.
             catch (ValidationException error)
             {
                 ModelState.AddModelError("", error.Message);

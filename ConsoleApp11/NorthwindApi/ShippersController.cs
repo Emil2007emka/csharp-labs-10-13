@@ -9,6 +9,7 @@ using Npgsql;
 
 namespace NorthwindApi;
 
+// Атрибут ApiController проверяет входную модель перед вызовом метода.
 [ApiController]
 [Route("api/shippers")]
 public class ShippersController : ControllerBase
@@ -23,6 +24,7 @@ public class ShippersController : ControllerBase
     [HttpGet]
     public async Task<List<Shipper>> GetAll(CancellationToken stop)
     {
+        // Список только читается, поэтому отключаем отслеживание изменений.
         return await db.Shippers.AsNoTracking().OrderBy(shipper => shipper.Id).ToListAsync(stop);
     }
 
@@ -43,6 +45,7 @@ public class ShippersController : ControllerBase
         CopyInput(input, shipper);
         db.Shippers.Add(shipper);
         await db.SaveChangesAsync(stop);
+        // Ответ 201 содержит созданную запись и адрес для её получения.
         return CreatedAtAction(nameof(Get), new { id = shipper.Id }, shipper);
     }
 
@@ -70,6 +73,7 @@ public class ShippersController : ControllerBase
         {
             await db.SaveChangesAsync(stop);
         }
+        // Если на перевозчика ссылаются другие записи, возвращаем 409.
         catch (DbUpdateException error) when (
             error.InnerException is PostgresException postgres && postgres.SqlState == PostgresErrorCodes.ForeignKeyViolation)
         {

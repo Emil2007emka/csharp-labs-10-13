@@ -85,6 +85,7 @@ internal class Program
 
         try
         {
+            // Для сравнения сначала запрашиваем свежие данные у сервиса.
             List<Price> prices = await marketData.GetPricesAsync(symbol);
             if (prices.Count > 0)
                 await repository.SavePricesAsync(symbol, prices);
@@ -125,6 +126,7 @@ internal class Program
             return;
         }
 
+        // Убираем пробелы, некорректные тикеры и повторяющиеся строки.
         string[] symbols = (await File.ReadAllLinesAsync(path))
             .Select(line => line.Trim().ToUpperInvariant())
             .Where(IsTicker)
@@ -153,6 +155,7 @@ internal class Program
             catch (Exception error) when (IsDownloadError(error))
             {
                 Console.WriteLine($"{symbol}: {DownloadErrorMessage(error)}");
+                // При проблеме с соединением, токеном или лимитом прерываем загрузку списка.
                 if (error is TaskCanceledException ||
                     (error is HttpRequestException requestError && StopLoading(requestError.StatusCode)))
                 {
@@ -209,6 +212,7 @@ internal class Program
         if (Console.IsInputRedirected)
             return (Console.ReadLine() ?? "").Trim();
 
+        // Читаем токен посимвольно, чтобы он не отображался в консоли.
         var token = new StringBuilder();
         while (true)
         {

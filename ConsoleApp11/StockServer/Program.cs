@@ -27,6 +27,7 @@ internal class Program
         }
 
         using var stop = new CancellationTokenSource();
+        // Ctrl+C отменяет ожидание подключения и завершает сервер.
         Console.CancelKeyPress += (_, e) =>
         {
             e.Cancel = true;
@@ -40,6 +41,7 @@ internal class Program
             Console.WriteLine($"TCP-сервер слушает 127.0.0.1:{Port}.");
             while (!stop.IsCancellationRequested)
             {
+                // Обрабатываем по одному клиенту за раз.
                 using TcpClient client = await server.AcceptTcpClientAsync(stop.Token);
                 await ReplyAsync(client, fileName, stop.Token);
             }
@@ -64,6 +66,7 @@ internal class Program
         var encoding = new UTF8Encoding(false);
         using var reader = new StreamReader(stream, encoding, leaveOpen: true);
         using var writer = new StreamWriter(stream, encoding, leaveOpen: true) { AutoFlush = true };
+        // Чтение запроса ограничено тайм-аутом и отменяется при остановке сервера.
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(stop);
         timeout.CancelAfter(TimeSpan.FromSeconds(10));
 

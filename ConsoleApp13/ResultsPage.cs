@@ -36,6 +36,7 @@ public class ResultsPage : ExamPage
 
     protected override async Task LoadAsync()
     {
+        // Запоминаем выбранные номера, чтобы восстановить выбор после обновления списков.
         int studentId = SelectedStudentId();
         int subjectId = SelectedSubjectId();
         students = await Store.GetStudentsAsync();
@@ -44,6 +45,7 @@ public class ResultsPage : ExamPage
         subjectPicker.ItemsSource = subjects;
         studentPicker.SelectedIndex = students.FindIndex(student => student.Id == studentId);
         subjectPicker.SelectedIndex = subjects.FindIndex(subject => subject.Id == subjectId);
+        // Для добавления результата нужны хотя бы один участник и один предмет.
         bool canAddResult = students.Count > 0 && subjects.Count > 0;
         save.IsEnabled = canAddResult;
 
@@ -72,6 +74,7 @@ public class ResultsPage : ExamPage
         if (!int.TryParse(score.Text, out int points))
             throw new ValidationException("Введи целое число баллов от 0 до 100.");
 
+        // Передаём в хранилище номера участника и предмета, дату и балл.
         var result = new ExamResult
         {
             Id = selectedId,
@@ -87,6 +90,7 @@ public class ResultsPage : ExamPage
 
     private void Edit(ExamResult result)
     {
+        // Номер загруженной записи определяет, что при сохранении её нужно обновить.
         selectedId = result.Id;
         studentPicker.SelectedIndex = students.FindIndex(student => student.Id == result.StudentId);
         subjectPicker.SelectedIndex = subjects.FindIndex(subject => subject.Id == result.SubjectId);

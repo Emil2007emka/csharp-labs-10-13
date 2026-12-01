@@ -13,5 +13,6 @@ public class MainApplication : MauiApplication
     {
     }
 
+    // При запуске Android создаёт приложение через MauiProgram.
     protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
 }

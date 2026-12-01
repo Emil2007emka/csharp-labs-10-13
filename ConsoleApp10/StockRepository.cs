@@ -23,6 +23,7 @@ internal class StockRepository
     public async Task<Ticker?> FindAsync(string symbol)
     {
         using var db = new StockDbContext(dbPath);
+        // Для вывода нужны состояние тикера и две цены с самыми поздними датами.
         return await db.Tickers.AsNoTracking()
             .Include(ticker => ticker.Condition)
             .Include(ticker => ticker.Prices.OrderByDescending(price => price.Date).Take(2))
@@ -40,6 +41,7 @@ internal class StockRepository
     public async Task SavePricesAsync(string symbol, List<Price> newPrices)
     {
         using var db = new StockDbContext(dbPath);
+        // Обновляем цены и состояние тикера в одной транзакции.
         await using var transaction = await db.Database.BeginTransactionAsync();
         Ticker? ticker = await db.Tickers
             .Include(item => item.Prices)
@@ -52,6 +54,7 @@ internal class StockRepository
             db.Tickers.Add(ticker);
         }
 
+        // При повторной загрузке обновляем цену за ту же дату.
         var savedPrices = ticker.Prices.ToDictionary(price => price.Date);
         foreach (Price price in newPrices)
         {
@@ -61,6 +64,7 @@ internal class StockRepository
                 ticker.Prices.Add(price);
         }
 
+        // Сравниваем цены двух последних сессий из полной истории тикера.
         Price[] lastTwo = ticker.Prices.OrderByDescending(price => price.Date).Take(2).ToArray();
         if (lastTwo.Length == 2)
         {

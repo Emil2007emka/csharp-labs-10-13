@@ -6,8 +6,10 @@ services:
       POSTGRES_DB: northwind
       POSTGRES_USER: northwind
       POSTGRES_PASSWORD: lab11_local
+    # API на компьютере подключается к PostgreSQL через порт 54331.
     ports:
       - "127.0.0.1:54331:5432"
+    # Храним данные в томе. При первом запуске импортируем дамп и настраиваем нумерацию.
     volumes:
       - northwind-data:/var/lib/postgresql/data
       - ./database/northwind.sql:/docker-entrypoint-initdb.d/01-northwind.sql:ro

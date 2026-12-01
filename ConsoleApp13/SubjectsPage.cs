@@ -28,6 +28,7 @@ public class SubjectsPage : ExamPage
         {
             AddRow(subject.Name, () =>
             {
+                // Идентификатор предмета нужен для сохранения изменений в той же записи.
                 selectedId = subject.Id;
                 name.Text = subject.Name;
                 save.Text = "Сохранить";
@@ -44,6 +45,7 @@ public class SubjectsPage : ExamPage
     private async Task SaveAsync()
     {
         var subject = new Subject { Id = selectedId, Name = name.Text ?? "" };
+        // Хранилище проверяет название и сообщает, если оно уже занято.
         await Store.SaveSubjectAsync(subject);
         Clear();
         await LoadAsync();

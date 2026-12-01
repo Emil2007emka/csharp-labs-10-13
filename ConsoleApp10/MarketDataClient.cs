@@ -20,6 +20,7 @@ internal class MarketDataClient
 
     public async Task<List<Price>> GetPricesAsync(string symbol)
     {
+        // Параметр countback=2 запрашивает две последние дневные свечи.
         string url = "https://api.marketdata.app/v1/stocks/candles/D/"
             + Uri.EscapeDataString(symbol) + "/?countback=2";
         using HttpResponseMessage response = await client.GetAsync(url);
@@ -76,6 +77,7 @@ internal class MarketDataClient
                 throw new InvalidDataException("Market Data вернул некорректную дату сессии.");
             }
 
+            // Дата торговой сессии определяется по часовому поясу биржи.
             DateTimeOffset time = DateTimeOffset.FromUnixTimeSeconds(timestamp);
             var date = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(time, ExchangeTimeZone).DateTime);
             if (!dates.Add(date))

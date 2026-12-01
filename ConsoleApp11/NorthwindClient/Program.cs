@@ -64,6 +64,7 @@ internal class Program
         if (!await CheckResponseAsync(response))
             return;
 
+        // Читаем JSON-ответ как список перевозчиков.
         List<Shipper>? items = await response.Content.ReadFromJsonAsync<List<Shipper>>();
         if (items != null)
         {
@@ -98,6 +99,7 @@ internal class Program
             return;
         }
 
+        // POST создаёт новую запись, а PUT обновляет запись по номеру.
         var input = new { companyName = name, phone };
         using HttpResponseMessage response = id.HasValue
             ? await client.PutAsJsonAsync(id.Value.ToString(), input)
@@ -138,6 +140,7 @@ internal class Program
         if (response.IsSuccessStatusCode)
             return true;
 
+        // По коду ответа выводим причину ошибки для пользователя.
         string message = (int)response.StatusCode switch
         {
             400 => "Проверьте введённые данные.",
